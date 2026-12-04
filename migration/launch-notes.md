@@ -12,4 +12,4 @@
 | What do previous customers say? | /reviews |
 | How do I discuss my project with TJR? | /contact |
 
-Keep existing clean paths. The Krystal .htaccess redirects HTTP and www to the HTTPS apex, /index.html to /, and older .html requests to their extensionless paths, including /contact.html to /contact. Preserve email DNS and test receipt at tjr@plumbershipley.co.uk on Krystal staging before switching DNS. Separate plumbershipley.co.uk redirects in this directory are for its own document root at an approved cutover.
+Keep existing clean paths. The Krystal .htaccess redirects HTTP and www to the HTTPS apex, /index.html to /, and older .html requests to their extensionless paths, including /contact.html to /contact. Preserve email DNS and verify the TJR Microsoft Forms response and its notification to the TJR Outlook account before switching DNS. Separate plumbershipley.co.uk redirects in this directory are for its own document root at an approved cutover.

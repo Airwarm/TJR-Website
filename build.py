@@ -140,7 +140,7 @@ page('/', 'Bathroom Fitters in West Yorkshire | TJR Plumbing & Tiling',
 'Bathroom fitters based in Baildon, serving Shipley, Bradford and Leeds. See TJR’s bathroom renovations, wetrooms and tiling, then request a quote.',
 f'''<section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><p class="eyebrow">Based in Baildon · Serving Bradford, Shipley &amp; Leeds</p>
 <h1>Bathroom fitters in West Yorkshire</h1><p class="lead">We fit complete bathrooms and wetrooms, from stripping out the old suite to laying the last tile. Tell us what you’d like to change.</p>
-<div class="actions">{button('/contact','Request a bathroom quote')}<a class="textlink" href="tel:+447971599511">Call us on {phone}</a></div>
+<div class="actions">{button('/contact','Request a bathroom quote')}<a class="textlink" href="/projects">See our work</a></div>
 <a class="rating" href="{which}"><span aria-hidden="true">★★★★★</span><strong>5.0 from 55 reviews</strong><small>Which? Trusted Traders</small></a></div>
 <figure class="hero-photo">{project_photo(hero_photo, eager=True)}<figcaption>{escape(hero_photo['caption'])}</figcaption></figure></div></section>
 <section class="work"><div class="wrap section"><div class="section-head"><h2>Inside our bathrooms</h2><a class="textlink" href="/projects">View the full gallery</a></div>{project_gallery(featured_projects)}</div></section>
@@ -213,28 +213,19 @@ f'''<section class="wrap section faqs">
 {toilet_faq}
 <details><summary>Is there a workmanship guarantee?</summary><p>TJR offers a 12-month workmanship guarantee. Ask us for the current terms when you receive your quote.</p></details></section>'''+cta)
 
+quote_form_url = 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAMAAJzLlXpUQjBPTVU0Vk40SldEUjRRSVhRWDM2MUFVOC4u'
 page('/contact','Request a Bathroom Quote | TJR Shipley & Bradford',
-'Contact TJR Plumbing & Tiling for a bathroom renovation, wetroom or tiling quote in Shipley, Baildon, Bradford or Leeds.',
+'Request an online quote from TJR Plumbing & Tiling for a bathroom renovation, wetroom or tiling project in Shipley, Baildon, Bradford or Leeds.',
 intro('Contact TJR','Request a bathroom quote','Send your postcode and a few words about the bathroom you’re planning.')+
 f'''<section class="wrap section split enquiry-layout">
-<div>
-<form id="enquiry" action="/api/enquiry" method="post">
-<div class="form-fields">
-<label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
-<label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
-<label>Phone number (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
-<label>Project postcode<input name="postcode" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" required maxlength="12"></label>
-<label>What are you planning?<select name="service" required><option value="">Select a service</option><option>Full bathroom renovation</option><option>Wetroom</option><option>Bathroom tiling</option><option>Other bathroom project</option></select></label>
-<label class="form-wide">Tell us about the project<textarea name="details" rows="5" required maxlength="1500"></textarea></label>
+<div class="review-card">
+<h2>Send an online enquiry</h2>
+<p>Use our short quote form to send your name, email address, project postcode and a little about the work. No account, phone call, photos or measurements needed.</p>
+<p>{button(quote_form_url,"Open the quote form")}</p>
+<p class="form-note">The form opens in Microsoft Forms. We use your details to respond about your project. <a href="/privacy-policy">Privacy policy</a></p>
 </div>
-<div hidden><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-<p class="form-note">We’ll use your details to respond to your enquiry. <a href="/privacy-policy">Privacy policy</a></p>
-<div class="enquiry-actions"><button class="button" type="submit">Send enquiry</button>
-<p id="enquiry-status" role="status" class="form-note"></p></div>
-</form>
-</div>
-<aside class="direct"><h2>What happens next?</h2><p>We’ll get back to you to talk through the job and arrange a visit if needed before quoting.</p><p>Prefer to call? <a href="tel:+447971599511">{phone}</a></p><p>Prefer email? <a href="mailto:{email}">{email}</a></p><a class="contact-reviews" href="{which}">5.0 from 55 Which? reviews</a></aside>
-</section><script src="/assets/enquiry.js" defer></script>''')
+<aside class="direct"><h2>What happens next?</h2><p>We’ll reply by email to talk through the job and arrange a visit if needed before quoting.</p><p>If you can’t open the form, email <a href="mailto:{email}">{email}</a>.</p><a class="contact-reviews" href="{which}">5.0 from 55 Which? reviews</a></aside>
+</section>''')
 
 page('/bathroom-fitters-leeds','Bathroom Fitters Leeds | Renovations & Wetrooms | TJR',
 'Planning a bathroom renovation in Leeds? TJR fits complete bathrooms, walk-in wetrooms and bathroom tiling. Send your Leeds postcode for a quote.',
