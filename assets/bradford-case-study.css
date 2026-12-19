@@ -1,0 +1,11 @@
+/* Bradford case study. The two comparison images stay side by side on phones. */
+.bradford-story{max-width:980px}
+.bradford-comparison+.bradford-comparison{margin-top:clamp(1.65rem,4vw,3.25rem)}
+.bradford-comparison h3{margin:1.15rem 0 .65rem}
+.bradford-pair,.bradford-details{display:grid;gap:clamp(.55rem,2vw,1.35rem);align-items:start}
+.bradford-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bradford-details{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bradford-pair figure,.bradford-details figure{margin:0;min-width:0}
+.bradford-pair img,.bradford-details img{display:block;width:100%;height:auto;border-radius:.65rem;aspect-ratio:3/4;object-fit:cover}
+.bradford-pair figcaption,.bradford-details figcaption{margin:.45rem 0 0;font-weight:600}
+@media(max-width:480px){.bradford-details{grid-template-columns:repeat(2,minmax(0,1fr))}}
